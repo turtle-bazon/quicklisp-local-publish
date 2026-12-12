@@ -23,9 +23,9 @@
 
 (defun sample-release (root)
   "Return a release whose project directory lives under ROOT."
-  (qlp::%make-release "ironclad" root "ironclad-20240101"
-                      (merge-pathnames "ironclad-20240101.tgz" root)
-                      "http://example.org/dist/ironclad/archive/ironclad-20240101.tgz"
+  (qlp::%make-release "ironclad" root "ironclad-202401011200"
+                      (merge-pathnames "ironclad-202401011200.tgz" root)
+                      "http://example.org/dist/ironclad/archive/ironclad-202401011200.tgz"
                       1234 "d41d8cd98f00b204e9800998ecf8427e"
                       "8843d7f92416211de9ebb963ff4ce28125932878"
                       '("ironclad.asd")
@@ -45,7 +45,7 @@
     (write-file (merge-pathnames "ironclad.asd" root) "(asdf:defsystem \"ironclad\")")
     (let ((line (qlp::release-line (sample-release root))))
       (is (equal (format nil
-                         "ironclad http://example.org/dist/ironclad/archive/ironclad-20240101.tgz 1234 ~a ~a ironclad-20240101 ironclad.asd"
+                         "ironclad http://example.org/dist/ironclad/archive/ironclad-202401011200.tgz 1234 ~a ~a ironclad-202401011200 ironclad.asd"
                          "d41d8cd98f00b204e9800998ecf8427e"
                          "8843d7f92416211de9ebb963ff4ce28125932878")
                  line)))))
@@ -84,7 +84,7 @@
            (entries (qlp::read-index path)))
       (is (= 1 (length entries)))
       (is (equal "ironclad" (first (first entries))))
-      (is (equal "ironclad-20240101" (sixth (first entries)))))))
+      (is (equal "ironclad-202401011200" (sixth (first entries)))))))
 
 (test blank-and-commented-lines-are-not-entries
   "A comment or an empty line yields no index entry."

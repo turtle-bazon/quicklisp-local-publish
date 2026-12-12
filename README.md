@@ -22,7 +22,7 @@ mydist.txt                                     the distinfo a client subscribes 
 mydist/20261019233007/distinfo.txt             the same, inside the version directory
 mydist/20261019233007/releases.txt             one line per release
 mydist/20261019233007/systems.txt              one line per system
-mydist/archive/somepackage-20261019233007.tgz  the archives those lines point at
+mydist/archive/somepackage-202610192330.tgz    the archives those lines point at
 ```
 
 ## Serving and subscribing
@@ -35,7 +35,7 @@ https://dist.example.org/mydist.txt                                subscribe her
 https://dist.example.org/mydist/20261019233007/distinfo.txt        the same distinfo
 https://dist.example.org/mydist/20261019233007/releases.txt
 https://dist.example.org/mydist/20261019233007/systems.txt
-https://dist.example.org/mydist/archive/somepackage-20261019233007.tgz
+https://dist.example.org/mydist/archive/somepackage-202610192330.tgz
 ```
 
 `mydist.txt` is the one a client subscribes to, and the

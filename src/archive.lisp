@@ -44,11 +44,11 @@
   (systems '() :type list))
 
 (defun format-date (universal-time)
-  "Format UNIVERSAL-TIME as YYYYMMDD, in UTC."
+  "Format UNIVERSAL-TIME as YYYYMMDDHHMM, in UTC."
   (multiple-value-bind (second minute hour day month year)
       (decode-universal-time universal-time 0)
-    (declare (ignore second minute hour))
-    (format nil "~4,'0d~2,'0d~2,'0d" year month day)))
+    (declare (ignore second))
+    (format nil "~4,'0d~2,'0d~2,'0d~2,'0d~2,'0d" year month day hour minute)))
 
 (defun format-timestamp (universal-time)
   "Format UNIVERSAL-TIME as YYYYMMDDHHMMSS, in UTC."
@@ -66,7 +66,7 @@
     newest))
 
 (defun archive-prefix (project exclude)
-  "Return the archive prefix of PROJECT: its name and its source date."
+  "Return the archive prefix of PROJECT: its name and its source date-time."
   (format nil "~a-~a" (project-name project)
           (format-date (effective-mtime (project-path project) exclude))))
 

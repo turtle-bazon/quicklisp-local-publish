@@ -18,18 +18,21 @@
 
 (in-suite qlp-tests)
 
-;;; The archive prefix of a project carries the day its newest source file was
-;;; written, and the version of a publication carries the instant it was
-;;; published. Both are formed in UTC: two people publishing the same sources
-;;; from different sides of the world should not get two distributions.
+;;; The archive prefix of a project carries the date and time, to the minute,
+;;; its newest source file was written, and the version of a publication
+;;; carries the instant it was published. Both are formed in UTC: two people
+;;; publishing the same sources from different sides of the world should not
+;;; get two distributions.
 
 ;; 2024-03-05 23:30:07 UTC, encoded in UTC rather than in the local zone so
 ;; that these expectations hold wherever the suite runs.
 (defparameter *known-instant* (encode-universal-time 7 30 23 5 3 2024 0))
 
-(test format-date-is-a-day-in-utc
-  "A source date is eight digits, and 23:30 UTC is still the fifth."
-  (is (equal "20240305" (qlp::format-date *known-instant*))))
+(test format-date-includes-hour-and-minute-in-utc
+  "A source date-time is twelve digits, YYYYMMDDHHMM in UTC, seconds dropped."
+  (is (equal "202403052330" (qlp::format-date *known-instant*)))
+  (is (equal "202403052330" (qlp::format-date (+ *known-instant* 52)))
+      "seconds within the same minute do not change the prefix"))
 
 (test format-timestamp-is-an-instant-in-utc
   "A publication version is fourteen digits naming one instant in UTC."
